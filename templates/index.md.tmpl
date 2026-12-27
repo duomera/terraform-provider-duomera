@@ -1,0 +1,32 @@
+---
+page_title: "{{ .ProviderShortName }} provider"
+description: |-
+  Manage Odoo projects hosted on Duomera: projects, their branches, custom domains and environment variables.
+---
+
+# Duomera provider
+
+[Duomera](https://duomera.com) hosts Odoo: a build for each push, staging on a neutralised copy of production, backups and upgrades. This provider manages your projects there, their development and staging branches, custom domains and environment variables.
+
+## Example
+
+{{ tffile .ExampleFile }}
+
+## Authentication
+
+The provider needs the dashboard's address and an API token with **Read and write** access. Make one under **API tokens** in the dashboard's account menu, for one project or for all of yours.
+
+Set them as `DUOMERA_URL` and `DUOMERA_TOKEN`, or as `url` and `token` in the provider block. Keep the token out of your files.
+
+```sh
+export DUOMERA_TOKEN=duomera_…
+terraform plan
+```
+
+## State
+
+Repository tokens and the values of environment variables are kept in Terraform's state. Protect the state as you would the values themselves.
+
+Duomera never shows a variable's value again, so Terraform doesn't notice a value changed elsewhere, and sets an imported variable again at the next apply.
+
+{{ .SchemaMarkdown | trimspace }}

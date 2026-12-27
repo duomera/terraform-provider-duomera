@@ -1,0 +1,46 @@
+---
+page_title: "{{ .Name }} {{ .Type }} - {{ .ProviderName }}"
+description: |-
+{{ .Description | plainmarkdown | trimspace | prefixlines "  " }}
+---
+
+# {{ .Name }} ({{ .Type }})
+
+{{ .Description | trimspace }}
+
+~> **Applying this can cost money.** Creating a project charges its organisation for the plan and starts production's first build. A bigger plan is charged at once for the rest of the paid period.
+
+## Example
+
+{{ tffile .ExampleFile }}
+
+## What can't change
+
+Replacing a project would delete production's database, files and backups, so Terraform never does it. These changes are refused when planning, with what to do instead:
+
+- `slug`, `production_branch` and the repository (`git_provider`, `git_url`, `repo_owner`, `repo_name`).
+- `odoo_version`: upgrade in the dashboard, which tries it on a copy of production first. Once production runs the new version, set it here.
+- `organisation_id`: move the project in the dashboard (its **Settings**, **Danger zone**), then set the new organisation here.
+- `isolation`, `location`, `region` and `geo`: production lives there with its data. Duomera's support can move it.
+- `edition`, from `enterprise` back to `community`.
+
+A plan only gets bigger: a lower `production_workers`, `staging_branches` or `storage_gb` is refused when applying.
+
+## Deleting a project
+
+Deleting a project deletes production's database and files. While `deletion_protection` is `true`, which is the default, Terraform refuses to. Set it to `false` and apply before you destroy the project.
+
+## Payments to confirm
+
+Your bank may want a payment confirmed (3-D Secure), or it may be paid on the payment provider's page. The apply then succeeds with a warning that has the page's address, also in `payment_confirmation_url` for the organisation's owners.
+
+- A new project waits, stopped, until its first payment is through.
+- A bigger plan applies once it's paid. Terraform shows the plan you asked for meanwhile, so it isn't charged twice.
+
+{{ .SchemaMarkdown | trimspace }}
+
+## Import
+
+An imported project has `deletion_protection` on.
+
+{{ codefile "shell" .ImportFile }}

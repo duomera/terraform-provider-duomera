@@ -1,0 +1,5 @@
+/dist/
+/terraform-provider-duomera
+*.tfstate
+*.tfstate.*
+.terraform/
